@@ -1,3 +1,4 @@
+from flask_cors import CORS
 from flask import Flask
 from flask_pymongo import PyMongo
 from flask_bcrypt import Bcrypt
@@ -6,6 +7,7 @@ from config import Config
 from extensions import mongo, bcrypt
 
 app = Flask(__name__)
+CORS(app)
 
 app.config["MONGO_URI"] = Config.MONGO_URI
 app.config["SECRET_KEY"] = Config.SECRET_KEY
